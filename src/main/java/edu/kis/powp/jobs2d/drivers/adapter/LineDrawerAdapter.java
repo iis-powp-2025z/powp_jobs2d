@@ -9,7 +9,7 @@ import edu.kis.powp.jobs2d.features.DrawerFeature;
 /**
  * driver adapter to drawer with several bugs.
  */
-public class LineDrawerAdapter extends DrawPanelController implements Job2dDriver {
+public class LineDrawerAdapter implements Job2dDriver {
 	private int startX = 0, startY = 0;
 
 	public LineDrawerAdapter() {
@@ -29,8 +29,9 @@ public class LineDrawerAdapter extends DrawPanelController implements Job2dDrive
 		line.setEndCoordinates(x, y);
 
         this.setPosition(x, y);
-        DrawPanelController d = DrawerFeature.getDrawerController();
-		drawLine(line);
+
+		DrawPanelController controller = DrawerFeature.getDrawerController();
+		controller.drawLine(line);
 	}
 
 	@Override

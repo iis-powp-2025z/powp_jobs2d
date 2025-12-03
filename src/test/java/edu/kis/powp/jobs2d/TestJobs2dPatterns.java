@@ -15,6 +15,7 @@ import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
 
 import edu.kis.powp.jobs2d.magicpresets.FiguresJoe;
+import edu.kis.powp.jobs2d.drivers.adapter.SpecialLineDrawerAdapter;
 
 
 public class TestJobs2dPatterns {
@@ -48,6 +49,9 @@ public class TestJobs2dPatterns {
 
 		Job2dDriver testDriver = new LineDrawerAdapter(DrawerFeature.getDrawerController());
 		DriverFeature.addDriver("Buggy Simulator", testDriver);
+
+		Job2dDriver specialDriver = new SpecialLineDrawerAdapter(DrawerFeature.getDrawerController());
+		DriverFeature.addDriver("Special Simulator", specialDriver);
 
 		DriverFeature.updateDriverInfo();
 	}

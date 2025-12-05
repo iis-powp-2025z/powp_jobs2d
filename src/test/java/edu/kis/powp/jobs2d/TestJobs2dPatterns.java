@@ -16,7 +16,7 @@ import edu.kis.powp.jobs2d.features.DriverFeature;
 
 import edu.kis.powp.jobs2d.magicpresets.FiguresJoe;
 import edu.kis.powp.jobs2d.drivers.adapter.SpecialLineDrawerAdapter;
-
+import edu.kis.powp.jobs2d.drivers.adapter.CustomLineDrawerAdapter;
 
 public class TestJobs2dPatterns {
 	private final static Logger logger = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
@@ -53,7 +53,24 @@ public class TestJobs2dPatterns {
 		Job2dDriver specialDriver = new SpecialLineDrawerAdapter(DrawerFeature.getDrawerController());
 		DriverFeature.addDriver("Special Simulator", specialDriver);
 
+		CustomLineDrawerAdapter customDriver = new CustomLineDrawerAdapter();
+		DriverFeature.addDriver("Custom Line Simulator", customDriver);
+		setupLineParameters(application, customDriver);
+
 		DriverFeature.updateDriverInfo();
+	}
+	private static void setupLineParameters(Application application, CustomLineDrawerAdapter driver) {
+		application.addComponentMenu(CustomLineDrawerAdapter.class, "Custom Line", 0);
+
+		application.addComponentMenuElement(CustomLineDrawerAdapter.class, "Color: Blue", (e) -> driver.setLineColor(java.awt.Color.BLUE));
+		application.addComponentMenuElement(CustomLineDrawerAdapter.class, "Color: Red", (e) -> driver.setLineColor(java.awt.Color.RED));
+		application.addComponentMenuElement(CustomLineDrawerAdapter.class, "Color: Black", (e) -> driver.setLineColor(java.awt.Color.BLACK));
+
+		application.addComponentMenuElement(CustomLineDrawerAdapter.class, "Thickness: 1.0", (e) -> driver.setLineThickness(1.0f));
+		application.addComponentMenuElement(CustomLineDrawerAdapter.class, "Thickness: 5.0", (e) -> driver.setLineThickness(5.0f));
+
+		application.addComponentMenuElement(CustomLineDrawerAdapter.class, "Dotted: True", (e) -> driver.setDotted(true));
+		application.addComponentMenuElement(CustomLineDrawerAdapter.class, "Dotted: False", (e) -> driver.setDotted(false));
 	}
 
 	/**

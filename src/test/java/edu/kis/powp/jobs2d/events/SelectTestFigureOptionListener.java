@@ -16,6 +16,15 @@ public class SelectTestFigureOptionListener implements ActionListener {
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		FiguresJoe.figureScript1(driverManager.getCurrentDriver());
+		//FiguresJoe.figureScript1(driverManager.getCurrentDriver());
+
+		String command = e.getActionCommand();
+
+		if(command.equals("Figure Joe 1")){
+			FiguresJoe.figureScript1(driverManager.getCurrentDriver());
+		}
+		else if(command.equals("Figure Joe 2")){
+			FiguresJoe.figureScript2(driverManager.getCurrentDriver());
+		}
 	}
 }

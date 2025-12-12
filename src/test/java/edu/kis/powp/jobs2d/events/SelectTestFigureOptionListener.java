@@ -5,6 +5,7 @@ import java.awt.event.ActionListener;
 
 import edu.kis.powp.jobs2d.drivers.DriverManager;
 import edu.kis.powp.jobs2d.magicpresets.FiguresJoe;
+import edu.kis.powp.jobs2d.drivers.adapter.FiguresJaneToJob2DriverAdapter;
 
 public class SelectTestFigureOptionListener implements ActionListener {
 
@@ -16,10 +17,13 @@ public class SelectTestFigureOptionListener implements ActionListener {
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		if (e.getActionCommand() == "Figure Joe 1") {
+		String command = e.getActionCommand();
+		if ("Figure Joe 1".equals(command)) {
 			FiguresJoe.figureScript1(driverManager.getCurrentDriver());
-		} else if (e.getActionCommand() == "Figure Joe 2") {
+		} else if ("Figure Joe 2".equals(command)) {
 			FiguresJoe.figureScript2(driverManager.getCurrentDriver());
+		} else if ("Figure Jane".equals(command)) {
+			FiguresJaneToJob2DriverAdapter.draw();
 		}
 	}
 }

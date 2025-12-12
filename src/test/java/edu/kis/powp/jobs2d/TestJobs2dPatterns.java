@@ -8,6 +8,10 @@ import java.util.logging.Logger;
 import edu.kis.powp.appbase.Application;
 import edu.kis.powp.jobs2d.drivers.adapter.DriverToDrawerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
+import edu.kis.powp.jobs2d.drivers.command.DriverCommand;
+import edu.kis.powp.jobs2d.drivers.command.SetPositionCommand;
+import edu.kis.powp.jobs2d.drivers.command.OperateToCommand;
+import edu.kis.powp.jobs2d.drivers.command.CompositeCommand;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
@@ -35,6 +39,18 @@ public class TestJobs2dPatterns {
 			}
 		};
 		application.addTest("Figure Joe 2", selectTestFigureOptionListener2);
+
+		application.addTest("Command: Square", (ActionEvent e) -> {
+			java.util.List<DriverCommand> cmds = new java.util.ArrayList<>();
+			cmds.add(new SetPositionCommand(0, 0));
+			cmds.add(new OperateToCommand(60, 0));
+			cmds.add(new OperateToCommand(60, 60));
+			cmds.add(new OperateToCommand(0, 60));
+			cmds.add(new OperateToCommand(0, 0));
+
+			DriverCommand square = new CompositeCommand(cmds);
+			square.execute(DriverFeature.getDriverManager().getCurrentDriver());
+		});
 	}
 
 	/**

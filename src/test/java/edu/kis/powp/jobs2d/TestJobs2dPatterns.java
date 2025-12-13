@@ -9,8 +9,11 @@ import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
 import edu.kis.powp.appbase.Application;
 import edu.kis.powp.jobs2d.drivers.adapter.DrawPanelControllerAdapter;
+import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
+import edu.kis.powp.jobs2d.events.SelectFigureJaneOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
+import edu.kis.powp.jobs2d.events.SelectTestFigure2OptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
 
@@ -25,8 +28,15 @@ public class TestJobs2dPatterns {
 	private static void setupPresetTests(Application application) {
 		SelectTestFigureOptionListener selectTestFigureOptionListener = new SelectTestFigureOptionListener(
 				DriverFeature.getDriverManager());
-
 		application.addTest("Figure Joe 1", selectTestFigureOptionListener);
+
+		SelectTestFigure2OptionListener selectTestFigure2OptionListener = new SelectTestFigure2OptionListener(
+				DriverFeature.getDriverManager());
+		application.addTest("Figure Joe 2", selectTestFigure2OptionListener);
+
+		SelectFigureJaneOptionListener selectFigureJaneOptionListener = new SelectFigureJaneOptionListener(
+				DriverFeature.getDriverManager());
+		application.addTest("Figure Jane", selectFigureJaneOptionListener);
 	}
 
 	/**
@@ -39,8 +49,17 @@ public class TestJobs2dPatterns {
 		DriverFeature.addDriver("Logger Driver", loggerDriver);
 		DriverFeature.getDriverManager().setCurrentDriver(loggerDriver);
 
-		Job2dDriver testDriver = new DrawPanelControllerAdapter(application.getFreePanel());
-		DriverFeature.addDriver("Buggy Simulator", testDriver);
+		Job2dDriver testDriver = new DrawPanelControllerAdapter();
+		DriverFeature.addDriver("Test Driver", testDriver);
+
+		Job2dDriver basicLineDriver = new LineDrawerAdapter(LineDrawerAdapter.Line.BASIC);
+		DriverFeature.addDriver("Basic Line Driver", basicLineDriver);
+
+		Job2dDriver dottedLineDriver = new LineDrawerAdapter(LineDrawerAdapter.Line.DOTTED);
+		DriverFeature.addDriver("Dotted Line Driver", dottedLineDriver);
+		
+		Job2dDriver specialLineDriver = new LineDrawerAdapter(LineDrawerAdapter.Line.SPECIAL);
+		DriverFeature.addDriver("Special Line Driver", specialLineDriver);
 
 		DriverFeature.updateDriverInfo();
 	}

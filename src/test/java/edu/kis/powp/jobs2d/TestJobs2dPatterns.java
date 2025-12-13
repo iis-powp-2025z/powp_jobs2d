@@ -8,7 +8,9 @@ import java.util.logging.Logger;
 import edu.kis.powp.appbase.Application;
 import edu.kis.powp.jobs2d.drivers.adapter.Job2dDriverToDrawPanelControllerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
-import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
+import edu.kis.powp.jobs2d.events.SelectTestFigureJaneOptionListener;
+import edu.kis.powp.jobs2d.events.SelectTestFigureJoe1OptionListener;
+import edu.kis.powp.jobs2d.events.SelectTestFigureJoe2OptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
 
@@ -21,14 +23,14 @@ public class TestJobs2dPatterns {
 	 * @param application Application context.
 	 */
 	private static void setupPresetTests(Application application) {
-		application.addTest("Figure Joe 1", new SelectTestFigureOptionListener(
-			DriverFeature.getDriverManager(), SelectTestFigureOptionListener.Figure.JOE_1));
+		application.addTest("Figure Joe 1", new SelectTestFigureJoe1OptionListener(
+				DriverFeature.getDriverManager()));
 
-		application.addTest("Figure Joe 2", new SelectTestFigureOptionListener(
-			DriverFeature.getDriverManager(), SelectTestFigureOptionListener.Figure.JOE_2));
-			
-		application.addTest("Figure Jane", new SelectTestFigureOptionListener(
-			DriverFeature.getDriverManager(), SelectTestFigureOptionListener.Figure.JANE));
+		application.addTest("Figure Joe 2", new SelectTestFigureJoe2OptionListener(
+				DriverFeature.getDriverManager()));
+
+		application.addTest("Figure Jane", new SelectTestFigureJaneOptionListener(
+				DriverFeature.getDriverManager()));
 	}
 
 	/**
@@ -45,13 +47,16 @@ public class TestJobs2dPatterns {
 		Job2dDriver testDriver = new Job2dDriverToDrawPanelControllerAdapter(DrawerFeature.getDrawerController());
 		DriverFeature.addDriver("Buggy Simulator", testDriver);
 
-		Job2dDriver basicLineDriver = new LineDrawerAdapter(DrawerFeature.getDrawerController(), LineDrawerAdapter.LineMode.BASIC);
+		Job2dDriver basicLineDriver = new LineDrawerAdapter(DrawerFeature.getDrawerController(),
+				LineDrawerAdapter.LineMode.BASIC);
 		DriverFeature.addDriver("Basic Line Simulator", basicLineDriver);
-		
-		Job2dDriver dottedLineDriver = new LineDrawerAdapter(DrawerFeature.getDrawerController(), LineDrawerAdapter.LineMode.DOTTED);
+
+		Job2dDriver dottedLineDriver = new LineDrawerAdapter(DrawerFeature.getDrawerController(),
+				LineDrawerAdapter.LineMode.DOTTED);
 		DriverFeature.addDriver("Dotted Line Simulator", dottedLineDriver);
 
-		Job2dDriver specialLineDriver = new LineDrawerAdapter(DrawerFeature.getDrawerController(), LineDrawerAdapter.LineMode.SPECIAL);
+		Job2dDriver specialLineDriver = new LineDrawerAdapter(DrawerFeature.getDrawerController(),
+				LineDrawerAdapter.LineMode.SPECIAL);
 		DriverFeature.addDriver("Special Line Simulator", specialLineDriver);
 
 		DriverFeature.updateDriverInfo();

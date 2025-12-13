@@ -1,20 +1,19 @@
 package edu.kis.powp.jobs2d.commands;
-import edu.kis.legacy.drawer.shape.ILine;
-import edu.kis.legacy.drawer.shape.LineFactory;
+import java.sql.DriverManager;
 
-public class OperateToCommand {
+import edu.kis.powp.jobs2d.Job2dDriver;
+
+public class OperateToCommand implements DriverCommand{
     private int x;
     private int y;
-    
+
     public OperateToCommand(int x, int y) {
         this.x = x;
         this.y = y;
     }
+
+    @Override
+    public void execute(Job2dDriver driver) {
+        driver.operateTo(x, y);
+    }
 }
-// public void operateTo(int x, int y) {
-// 		ILine line = LineFactory.getBasicLine();
-// 		line.setStartCoordinates(this.startX, this.startY);
-// 		line.setEndCoordinates(x, y);
-// 		drawLine(line);
-// 		this.setPosition(x, y);
-// 	}

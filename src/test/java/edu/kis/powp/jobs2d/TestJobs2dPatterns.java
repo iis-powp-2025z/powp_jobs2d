@@ -9,6 +9,9 @@ import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
 import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.appbase.Application;
+import edu.kis.powp.command.DriverCommand;
+import edu.kis.powp.command.OperateToCommand;
+import edu.kis.powp.command.SetPositionCommand;
 import edu.kis.powp.jobs2d.drivers.adapter.AbstractDriverAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.DrawerControllerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
@@ -38,6 +41,18 @@ public class TestJobs2dPatterns {
 		application.addTest("Figure Joe 2", e -> FiguresJoe.figureScript2(DriverFeature.getDriverManager().getCurrentDriver()));
 		AbstractDriverAdapter figureJaneAdapter = new AbstractDriverAdapter(0, 0);
 		application.addTest("Figure Jane", e -> FiguresJane.figureScript(figureJaneAdapter));
+
+
+		application.addTest("Command", e -> {Job2dDriver job2dDriver = DriverFeature.getDriverManager().getCurrentDriver();
+			DriverCommand command1 = new SetPositionCommand(0, 0, job2dDriver);
+			DriverCommand command2 = new OperateToCommand(20, 40, job2dDriver);
+			DriverCommand command3 = new OperateToCommand(100, 10, job2dDriver);
+
+			command1.execute();
+			command2.execute();
+			command3.execute();
+		});
+
 	}
 
 	/**
@@ -106,6 +121,9 @@ public class TestJobs2dPatterns {
 				setupPresetTests(app);
 				setupLogger(app);
 				CustomLineFeature.setupCustomLine(app);
+
+
+
 
 				app.setVisibility(true);
 			}

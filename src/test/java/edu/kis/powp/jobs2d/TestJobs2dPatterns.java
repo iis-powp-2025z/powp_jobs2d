@@ -125,11 +125,8 @@ public class TestJobs2dPatterns {
 		List<DriverCommand> commands = new ArrayList<>();
 		commands.add(new SetPositionCommand(0, 0));
 		commands.add(new OperateToCommand(0, 100));
-		commands.add(new SetPositionCommand(0, 100));
 		commands.add(new OperateToCommand(100, 100));
-		commands.add(new SetPositionCommand(100, 100));
 		commands.add(new OperateToCommand(100, 0));
-		commands.add(new SetPositionCommand(100, 0));
 		commands.add(new OperateToCommand(0, 0));
 
 		for (DriverCommand command : commands) {

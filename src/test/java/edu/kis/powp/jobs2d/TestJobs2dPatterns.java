@@ -20,6 +20,7 @@ import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.AbstractDriverAdapter;
 
 import edu.kis.powp.command.DriverCommand;
+import edu.kis.powp.command.ComplexCommand;
 import edu.kis.powp.command.OperateToCommand;
 import edu.kis.powp.command.SetPositionCommand;
 import java.util.ArrayList;
@@ -129,9 +130,9 @@ public class TestJobs2dPatterns {
 		commands.add(new OperateToCommand(100, 0));
 		commands.add(new OperateToCommand(0, 0));
 
-		for (DriverCommand command : commands) {
-			command.execute(driver);
-		}
+		ComplexCommand complexCommand = new ComplexCommand(commands);
+		complexCommand.execute(driver);
+
 	}
 
 }

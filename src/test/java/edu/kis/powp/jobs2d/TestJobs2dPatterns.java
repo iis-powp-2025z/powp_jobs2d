@@ -19,6 +19,12 @@ import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.AbstractDriverAdapter;
 
+import edu.kis.powp.command.DriverCommand;
+import edu.kis.powp.command.OperateToCommand;
+import edu.kis.powp.command.SetPositionCommand;
+import java.util.ArrayList;
+import java.util.List;
+
 public class TestJobs2dPatterns {
 	private final static Logger logger = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
 
@@ -38,6 +44,8 @@ public class TestJobs2dPatterns {
 		application.addTest("Figure Jane", (ActionEvent e) -> {
 			FiguresJane.figureScript(new AbstractDriverAdapter(0, 0, DriverFeature.getDriverManager().getCurrentDriver()));
 		});
+
+		application.addTest("Command Pattern Test", (ActionEvent e) -> runCommandTest());
 	}
 
 	/**
@@ -109,6 +117,24 @@ public class TestJobs2dPatterns {
 				app.setVisibility(true);
 			}
 		});
+	}
+
+	private static void runCommandTest() {
+		Job2dDriver driver = DriverFeature.getDriverManager().getCurrentDriver();
+
+		List<DriverCommand> commands = new ArrayList<>();
+		commands.add(new SetPositionCommand(0, 0));
+		commands.add(new OperateToCommand(0, 100));
+		commands.add(new SetPositionCommand(0, 100));
+		commands.add(new OperateToCommand(100, 100));
+		commands.add(new SetPositionCommand(100, 100));
+		commands.add(new OperateToCommand(100, 0));
+		commands.add(new SetPositionCommand(100, 0));
+		commands.add(new OperateToCommand(0, 0));
+
+		for (DriverCommand command : commands) {
+			command.execute(driver);
+		}
 	}
 
 }

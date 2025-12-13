@@ -14,4 +14,12 @@ public class OperateToCommand implements DriverCommand {
     public void execute(Job2dDriver driver) {
         driver.operateTo(x, y);
     }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
 }

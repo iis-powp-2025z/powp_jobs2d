@@ -14,4 +14,12 @@ public class SetPositionCommand implements DriverCommand {
     public void execute(Job2dDriver driver) {
         driver.setPosition(x, y);
     }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
 }

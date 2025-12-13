@@ -5,10 +5,10 @@ import java.util.Collections;
 import java.util.List;
 import edu.kis.powp.jobs2d.Job2dDriver;
 
-public class CompositeCommand implements DriverCommand {
+public class ComplexCommand implements DriverCommand {
     private final List<DriverCommand> commands;
 
-    public CompositeCommand(List<DriverCommand> commands) {
+    public ComplexCommand(List<DriverCommand> commands) {
         this.commands = new ArrayList<>(commands);
     }
 

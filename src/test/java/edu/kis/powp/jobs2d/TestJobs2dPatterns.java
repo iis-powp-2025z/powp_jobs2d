@@ -18,6 +18,10 @@ import edu.kis.powp.jobs2d.magicpresets.FiguresJoe;
 import edu.kis.powp.jobs2d.drivers.adapter.SpecialLineDrawerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.CustomLineDrawerAdapter;
 
+import edu.kis.powp.jobs2d.command.DriverCommand;
+import edu.kis.powp.jobs2d.command.OperateToCommand;
+import edu.kis.powp.jobs2d.command.SetPositionCommand;
+
 public class TestJobs2dPatterns {
 	private final static Logger logger = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
 
@@ -121,6 +125,19 @@ public class TestJobs2dPatterns {
 				app.setVisibility(true);
 			}
 		});
+	}
+	private static void runCommandTest(Job2dDriver driver) {
+		DriverCommand step1 = new SetPositionCommand(driver, -120, -120);
+		DriverCommand step2 = new OperateToCommand(driver, 120, -120);
+		DriverCommand step3 = new OperateToCommand(driver, 120, 120);
+		DriverCommand step4 = new OperateToCommand(driver, -120, 120);
+		DriverCommand step5 = new OperateToCommand(driver, -120, -120);
+
+		step1.execute();
+		step2.execute();
+		step3.execute();
+		step4.execute();
+		step5.execute();
 	}
 
 }

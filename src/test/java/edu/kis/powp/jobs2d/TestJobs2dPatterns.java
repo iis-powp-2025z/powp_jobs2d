@@ -12,8 +12,11 @@ import edu.kis.powp.jobs2d.drivers.adapter.DrawPanelControllerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectFigureJaneOptionListener;
+import edu.kis.powp.jobs2d.events.SelectRectangleOptionListener;
+import edu.kis.powp.jobs2d.events.SelectSquareOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigure2OptionListener;
+import edu.kis.powp.jobs2d.events.SelectTriangleOptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
 
@@ -37,6 +40,18 @@ public class TestJobs2dPatterns {
 		SelectFigureJaneOptionListener selectFigureJaneOptionListener = new SelectFigureJaneOptionListener(
 				DriverFeature.getDriverManager());
 		application.addTest("Figure Jane", selectFigureJaneOptionListener);
+
+		SelectRectangleOptionListener selectRectangleOptionListener = new SelectRectangleOptionListener(
+				DriverFeature.getDriverManager());
+		application.addTest("Rectangle", selectRectangleOptionListener);
+
+		SelectSquareOptionListener selectSquareOptionListener = new SelectSquareOptionListener(
+				DriverFeature.getDriverManager());
+		application.addTest("Square", selectSquareOptionListener);
+
+		SelectTriangleOptionListener selectTriangleOptionListener = new SelectTriangleOptionListener(
+				DriverFeature.getDriverManager());
+		application.addTest("Triangle", selectTriangleOptionListener);
 	}
 
 	/**
@@ -72,8 +87,8 @@ public class TestJobs2dPatterns {
 	private static void setupDefaultDrawerVisibilityManagement(Application application) {
 		DefaultDrawerFrame defaultDrawerWindow = DefaultDrawerFrame.getDefaultDrawerFrame();
 		application.addComponentMenuElementWithCheckBox(DrawPanelController.class, "Default Drawer Visibility",
-				new SelectChangeVisibleOptionListener(defaultDrawerWindow), true);
-		defaultDrawerWindow.setVisible(true);
+				new SelectChangeVisibleOptionListener(defaultDrawerWindow), false);
+		defaultDrawerWindow.setVisible(false);
 	}
 
 	/**

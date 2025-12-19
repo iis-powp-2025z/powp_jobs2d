@@ -5,7 +5,7 @@ import java.util.List;
 import edu.kis.powp.jobs2d.Job2dDriver;
 
 public class ComplexCommand implements DriverCommand{
-    private List<DriverCommand> commands;
+    final private List<DriverCommand> commands;
 
     public ComplexCommand(List<DriverCommand> commands) {
         this.commands = commands;

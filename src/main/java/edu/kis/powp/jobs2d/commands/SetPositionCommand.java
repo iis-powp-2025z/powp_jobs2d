@@ -3,8 +3,8 @@ package edu.kis.powp.jobs2d.commands;
 import edu.kis.powp.jobs2d.Job2dDriver;
 
 public class SetPositionCommand implements DriverCommand{
-    private int x;
-    private int y;
+    final private int x;
+    final private int y;
 
     public SetPositionCommand(int x, int y) {
         this.x = x;

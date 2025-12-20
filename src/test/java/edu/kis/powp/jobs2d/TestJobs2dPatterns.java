@@ -8,6 +8,7 @@ import java.util.logging.Logger;
 import edu.kis.powp.appbase.Application;
 import edu.kis.powp.jobs2d.drivers.adapter.Job2dDriverToDrawPanelControllerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
+import edu.kis.powp.jobs2d.events.SelectTestCircleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestCommandFigureOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestComplexCommandFigureOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureJaneOptionListener;
@@ -46,6 +47,9 @@ public class TestJobs2dPatterns {
                 DriverFeature.getDriverManager()));
 
         application.addTest("Rectangle - point & size", new SelectTestRectanglePointAndSizeOptionListener(
+                DriverFeature.getDriverManager()));
+
+        application.addTest("Circle - center & radius", new SelectTestCircleOptionListener(
                 DriverFeature.getDriverManager()));
     }
 

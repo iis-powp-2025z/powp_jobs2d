@@ -9,6 +9,7 @@ import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
 import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.appbase.Application;
+import edu.kis.powp.command.ComplexCommandFactory;
 import edu.kis.powp.command.DriverCommand;
 import edu.kis.powp.command.OperateToCommand;
 import edu.kis.powp.command.SetPositionCommand;
@@ -55,6 +56,17 @@ public class TestJobs2dPatterns {
 			operateTo2.execute(currentDriver);
 		});
 
+		application.addTest("Command Triangle", (ActionEvent e) -> {
+			Job2dDriver currentDriver = DriverFeature.getDriverManager().getCurrentDriver();
+			DriverCommand command = ComplexCommandFactory.triangleShape();
+			command.execute(currentDriver);
+		});
+
+		application.addTest("Command Rectangle", (ActionEvent e) -> {
+			Job2dDriver currentDriver = DriverFeature.getDriverManager().getCurrentDriver();
+			DriverCommand command = ComplexCommandFactory.rectangleShape();
+			command.execute(currentDriver);
+		});
 
 	}
 

@@ -23,6 +23,9 @@ import edu.kis.powp.command.DriverCommand;
 import edu.kis.powp.command.ComplexCommand;
 import edu.kis.powp.command.OperateToCommand;
 import edu.kis.powp.command.SetPositionCommand;
+import edu.kis.powp.command.CommandFactory;
+import edu.kis.powp.command.SquareFactory;
+import edu.kis.powp.command.TriangleFactory;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,6 +50,19 @@ public class TestJobs2dPatterns {
 		});
 
 		application.addTest("Command Pattern Test", (ActionEvent e) -> runCommandTest());
+
+		application.addTest("Factory: Rectangle", (ActionEvent e) -> {
+			CommandFactory factory = new SquareFactory();
+			DriverCommand command = factory.createCommand();
+			command.execute(DriverFeature.getDriverManager().getCurrentDriver());
+		});
+
+		application.addTest("Factory: Triangle", (ActionEvent e) -> {
+			CommandFactory factory = new TriangleFactory();
+			DriverCommand command = factory.createCommand();
+			command.execute(DriverFeature.getDriverManager().getCurrentDriver());
+		});
+
 	}
 
 	/**

@@ -12,6 +12,7 @@ import edu.kis.powp.appbase.Application;
 import edu.kis.powp.jobs2d.drivers.adapter.DrawPanelControllerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
+import edu.kis.powp.jobs2d.events.SelectCommandTestOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
@@ -32,6 +33,13 @@ public class TestJobs2dPatterns {
 
 		//drugi test
 		application.addTest("Figure Joe 2", selectTestFigureOptionListener);
+	}
+
+	private static void setupCommandTests(Application application) {
+		SelectCommandTestOptionListener commandTestListener = new SelectCommandTestOptionListener(DriverFeature.getDriverManager());
+
+		application.addTest("Rectangle", commandTestListener);
+		application.addTest("Circle", commandTestListener);
 	}
 
 	/**
@@ -102,6 +110,7 @@ public class TestJobs2dPatterns {
 				DriverFeature.setupDriverPlugin(app);
 				setupDrivers(app);
 				setupPresetTests(app);
+				setupCommandTests(app);
 				setupLogger(app);
 
 				app.setVisibility(true);

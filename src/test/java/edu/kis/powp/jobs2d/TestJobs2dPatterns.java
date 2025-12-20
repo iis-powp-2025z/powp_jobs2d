@@ -21,6 +21,7 @@ import edu.kis.powp.jobs2d.drivers.adapter.CustomLineDrawerAdapter;
 import edu.kis.powp.jobs2d.command.DriverCommand;
 import edu.kis.powp.jobs2d.command.OperateToCommand;
 import edu.kis.powp.jobs2d.command.SetPositionCommand;
+import edu.kis.powp.jobs2d.command.ComplexCommandFactory;
 
 public class TestJobs2dPatterns {
 	private final static Logger logger = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
@@ -39,6 +40,16 @@ public class TestJobs2dPatterns {
 
 		application.addTest("Figure Joe 1", selectTestFigureOptionListener1);
 		application.addTest("Figure Joe 2", selectTestFigureOptionListener2);
+
+		application.addTest("Rectangle", new SelectTestFigureOptionListener(
+				DriverFeature.getDriverManager(),
+				driver -> ComplexCommandFactory.getRectangleCommand(driver).execute()
+		));
+
+		application.addTest("Triangle", new SelectTestFigureOptionListener(
+				DriverFeature.getDriverManager(),
+				driver -> ComplexCommandFactory.getTriangleCommand(driver).execute()
+		));
 	}
 
 	/**

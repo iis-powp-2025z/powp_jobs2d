@@ -8,8 +8,8 @@ public class ComplexCommandFactory {
     public static DriverCommand rectangleShape() {
         List<DriverCommand> commands = new ArrayList<DriverCommand>();
         commands.add(new SetPositionCommand(0, 0));
-        commands.add(new OperateToCommand(100, 0));
-        commands.add(new OperateToCommand(100, 100));
+        commands.add(new OperateToCommand(200, 0));
+        commands.add(new OperateToCommand(200, 100));
         commands.add(new OperateToCommand(0, 100));
         commands.add(new OperateToCommand(0, 0));
         return new ComplexCommand(commands);

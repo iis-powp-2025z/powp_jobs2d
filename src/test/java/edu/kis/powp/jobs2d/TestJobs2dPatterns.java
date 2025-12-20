@@ -65,7 +65,6 @@ public class TestJobs2dPatterns {
 			command.execute(currentDriver);
 		});
 
-
 		application.addTest("FiguresJoe shape generator", (ActionEvent e) -> {
 			InstructionsGenerator instruction = new InstructionsGenerator();
 

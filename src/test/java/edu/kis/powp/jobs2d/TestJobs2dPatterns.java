@@ -13,6 +13,8 @@ import edu.kis.powp.jobs2d.events.SelectTestComplexCommandFigureOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureJaneOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureJoe1OptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureJoe2OptionListener;
+import edu.kis.powp.jobs2d.events.SelectTestRectanglePointAndSizeOptionListener;
+import edu.kis.powp.jobs2d.events.SelectTestRectangleTwoPointsOptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
 
@@ -38,6 +40,12 @@ public class TestJobs2dPatterns {
                 DriverFeature.getDriverManager()));
 
         application.addTest("Complex command", new SelectTestComplexCommandFigureOptionListener(
+                DriverFeature.getDriverManager()));
+
+        application.addTest("Rectangle - 2 points", new SelectTestRectangleTwoPointsOptionListener(
+                DriverFeature.getDriverManager()));
+
+        application.addTest("Rectangle - point & size", new SelectTestRectanglePointAndSizeOptionListener(
                 DriverFeature.getDriverManager()));
     }
 

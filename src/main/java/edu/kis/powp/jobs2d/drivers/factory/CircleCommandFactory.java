@@ -1,5 +1,6 @@
 package edu.kis.powp.jobs2d.drivers.factory;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import edu.kis.powp.jobs2d.drivers.command.ComplexCommand;
@@ -14,7 +15,9 @@ public class CircleCommandFactory {
             throw new IllegalArgumentException("To draw a circle `numPoints` must be at least 3.");
         }
         
-        List<DriverCommand> commands = List.of(new SetPositionCommand(centerX + radius, centerY));
+        List<DriverCommand> commands = new ArrayList<DriverCommand>();
+        
+        commands.add(new SetPositionCommand(centerX + radius, centerY));
 
         final double angleStep = Math.PI * 2 / numPoints;
         for (double step = 1; step < numPoints; step++) {

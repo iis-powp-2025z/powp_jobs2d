@@ -11,6 +11,7 @@ import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectTestCircleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestCommandFigureOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestComplexCommandFigureOptionListener;
+import edu.kis.powp.jobs2d.events.SelectTestComplexJoeFigureOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureJaneOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureJoe1OptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureJoe2OptionListener;
@@ -50,6 +51,9 @@ public class TestJobs2dPatterns {
                 DriverFeature.getDriverManager()));
 
         application.addTest("Circle - center & radius", new SelectTestCircleOptionListener(
+                DriverFeature.getDriverManager()));
+
+        application.addTest("Joe figures - complex", new SelectTestComplexJoeFigureOptionListener(
                 DriverFeature.getDriverManager()));
     }
 

@@ -9,6 +9,7 @@ import edu.kis.powp.appbase.Application;
 import edu.kis.powp.jobs2d.drivers.adapter.Job2dDriverToDrawPanelControllerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectTestCommandFigureOptionListener;
+import edu.kis.powp.jobs2d.events.SelectTestComplexCommandFigureOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureJaneOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureJoe1OptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureJoe2OptionListener;
@@ -34,6 +35,9 @@ public class TestJobs2dPatterns {
                 DriverFeature.getDriverManager()));
 
         application.addTest("Test commands", new SelectTestCommandFigureOptionListener(
+                DriverFeature.getDriverManager()));
+
+        application.addTest("Complex command", new SelectTestComplexCommandFigureOptionListener(
                 DriverFeature.getDriverManager()));
     }
 

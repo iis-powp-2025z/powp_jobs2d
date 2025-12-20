@@ -21,8 +21,8 @@ public class CircleCommandFactory {
 
         final double angleStep = Math.PI * 2 / numPoints;
         for (double step = 1; step < numPoints; step++) {
-            double x = centerX + Math.cos(step * angleStep);
-            double y = centerY + Math.sin(step * angleStep);
+            double x = centerX + radius * Math.cos(step * angleStep);
+            double y = centerY + radius * Math.sin(step * angleStep);
             commands.add(new OperateToCommand((int) Math.round(x), (int) Math.round(y)));
         }
 

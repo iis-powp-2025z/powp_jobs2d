@@ -9,10 +9,7 @@ import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
 import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.appbase.Application;
-import edu.kis.powp.command.ComplexCommandFactory;
-import edu.kis.powp.command.DriverCommand;
-import edu.kis.powp.command.OperateToCommand;
-import edu.kis.powp.command.SetPositionCommand;
+import edu.kis.powp.command.*;
 import edu.kis.powp.jobs2d.drivers.adapter.AbstractDriverAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.DrawerControllerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
@@ -68,6 +65,16 @@ public class TestJobs2dPatterns {
 			command.execute(currentDriver);
 		});
 
+
+		application.addTest("FiguresJoe shape generator", (ActionEvent e) -> {
+			InstructionsGenerator instruction = new InstructionsGenerator();
+
+			FiguresJoe.figureScript1(instruction);
+
+			ComplexCommand commands = new ComplexCommand(instruction.getCommands());
+			Job2dDriver currentDriver = DriverFeature.getDriverManager().getCurrentDriver();
+			commands.execute(currentDriver);
+		});
 	}
 
 	/**

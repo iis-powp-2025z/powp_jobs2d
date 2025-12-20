@@ -43,15 +43,18 @@ public class TestJobs2dPatterns {
 		application.addTest("Figure Jane", e -> FiguresJane.figureScript(figureJaneAdapter));
 
 
-		application.addTest("Command", e -> {Job2dDriver job2dDriver = DriverFeature.getDriverManager().getCurrentDriver();
-			DriverCommand command1 = new SetPositionCommand(0, 0, job2dDriver);
-			DriverCommand command2 = new OperateToCommand(20, 40, job2dDriver);
-			DriverCommand command3 = new OperateToCommand(100, 10, job2dDriver);
+		application.addTest("Command", (ActionEvent e) -> {
+			Job2dDriver currentDriver = DriverFeature.getDriverManager().getCurrentDriver();
+			DriverCommand setPosition = new SetPositionCommand(0,0);
+			DriverCommand operateTo = new OperateToCommand(20, 40);
+			DriverCommand operateTo2 = new OperateToCommand(100, 10);
 
-			command1.execute();
-			command2.execute();
-			command3.execute();
+
+			setPosition.execute(currentDriver);
+			operateTo.execute(currentDriver);
+			operateTo2.execute(currentDriver);
 		});
+
 
 	}
 

@@ -43,12 +43,12 @@ public class TestJobs2dPatterns {
 
 		application.addTest("Rectangle", new SelectTestFigureOptionListener(
 				DriverFeature.getDriverManager(),
-				driver -> ComplexCommandFactory.getRectangleCommand(driver).execute()
+				driver -> ComplexCommandFactory.getRectangleCommand(driver, 120, 80).execute()
 		));
 
 		application.addTest("Triangle", new SelectTestFigureOptionListener(
 				DriverFeature.getDriverManager(),
-				driver -> ComplexCommandFactory.getTriangleCommand(driver).execute()
+				driver -> ComplexCommandFactory.getTriangleCommand(driver, 120, 100).execute()
 		));
 	}
 

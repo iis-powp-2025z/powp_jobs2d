@@ -24,6 +24,7 @@ public class SelectTestFigureOptionListener implements ActionListener {
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		String command = e.getActionCommand();
+		Job2dDriver driver = driverManager.getCurrentDriver();
 		if ("Figure Joe 1".equals(command)) {
 			FiguresJoe.figureScript1(driverManager.getCurrentDriver());
 		} else if ("Figure Joe 2".equals(command)) {
@@ -31,8 +32,6 @@ public class SelectTestFigureOptionListener implements ActionListener {
 		} else if ("Figure Jane".equals(command)) {
 			FiguresJaneToJob2DriverAdapter.draw();
 		} else if ("Figure Command".equals(command)) {
-			Job2dDriver driver = driverManager.getCurrentDriver();
-			// Star drawn via explicit command objects to keep commands driver-agnostic.
 			List<DriverCommand> starCommands = Arrays.asList(
 					new SetPositionCommand(0, 50),
 					new OperateToCommand(14, 14),
@@ -49,6 +48,15 @@ public class SelectTestFigureOptionListener implements ActionListener {
 			for (DriverCommand driverCommand : starCommands) {
 				driverCommand.execute(driver);
 			}
+		} else if ("Figure Complex".equals(command)) {
+			List<DriverCommand> starCommands = Arrays.asList(
+					new SetPositionCommand(0,0),
+					new OperateToCommand(0, 50),
+					new OperateToCommand(50, 50),
+					new OperateToCommand(50, 0),
+					new OperateToCommand(0, 0));
+			DriverCommand complexCommand = new edu.kis.powp.jobs2d.command.ComplexCommand(starCommands);
+			complexCommand.execute(driver);
 		}
 	}
 }

@@ -12,6 +12,8 @@ import edu.kis.powp.jobs2d.command.SetPositionCommand;
 import edu.kis.powp.jobs2d.drivers.DriverManager;
 import edu.kis.powp.jobs2d.magicpresets.FiguresJoe;
 import edu.kis.powp.jobs2d.drivers.adapter.FiguresJaneToJob2DriverAdapter;
+import edu.kis.powp.jobs2d.command.factory.RectangleCommandFactory;
+import edu.kis.powp.jobs2d.command.factory.CircleCommandFactory;
 
 public class SelectTestFigureOptionListener implements ActionListener {
 
@@ -57,6 +59,10 @@ public class SelectTestFigureOptionListener implements ActionListener {
 					new OperateToCommand(0, 0));
 			DriverCommand complexCommand = new edu.kis.powp.jobs2d.command.ComplexCommand(starCommands);
 			complexCommand.execute(driver);
+		} else if ("Figure Rectangle".equals(command)) {
+			RectangleCommandFactory.rectangle(-25, -15, 50, 30).execute(driver);
+		} else if ("Figure Circle".equals(command)) {
+			CircleCommandFactory.circle(0, 0, 60).execute(driver);
 		}
 	}
 }

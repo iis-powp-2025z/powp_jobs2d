@@ -36,6 +36,7 @@ public class TestJobs2dPatterns {
 		application.addTest("Figure Complex", selectTestFigureOptionListener);
 		application.addTest("Figure Rectangle", selectTestFigureOptionListener);
 		application.addTest("Figure Circle", selectTestFigureOptionListener);
+		application.addTest("Figure FactoryJoe", selectTestFigureOptionListener);
 	}
 
 	/**

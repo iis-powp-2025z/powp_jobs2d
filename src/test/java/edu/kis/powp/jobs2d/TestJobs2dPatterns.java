@@ -8,9 +8,13 @@ import java.util.logging.Logger;
 import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
 import edu.kis.powp.appbase.Application;
+import edu.kis.powp.jobs2d.canvas.CanvasFormatFactory;
+import edu.kis.powp.jobs2d.drivers.adapter.Line;
+import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.MyAdapter;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
+import edu.kis.powp.jobs2d.features.CanvasFeature;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
 
@@ -75,6 +79,16 @@ public class TestJobs2dPatterns {
 		application.addComponentMenuElement(Logger.class, "OFF logging", (ActionEvent e) -> logger.setLevel(Level.OFF));
 	}
 
+	private static void setupCanvas(Application application) {
+		CanvasFeature.setupCanvasPlugin(application);
+		CanvasFeature.addCanvas(CanvasFormatFactory.createA4());
+		CanvasFeature.addCanvas(CanvasFormatFactory.createA3());
+		CanvasFeature.addCanvas(CanvasFormatFactory.createB5());
+		CanvasFeature.addCanvas(CanvasFormatFactory.createB4());
+		CanvasFeature.addCanvas(CanvasFormatFactory.createCustom(100, 100));
+		CanvasFeature.addCanvas(CanvasFormatFactory.createCustom(300, 300));
+	}
+
 	/**
 	 * Launch the application.
 	 */
@@ -86,6 +100,7 @@ public class TestJobs2dPatterns {
 				setupDefaultDrawerVisibilityManagement(app);
 
 				DriverFeature.setupDriverPlugin(app);
+				setupCanvas(app);
 				setupDrivers(app);
 				setupPresetTests(app);
 				setupLogger(app);

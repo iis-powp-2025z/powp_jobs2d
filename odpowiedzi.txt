@@ -1,0 +1,10 @@
+Jakie wzorce występują w hierarchii poleceń, poprzez fakt posiadania klasy ComplexCommand? 
+
+W tym rozwiązaniu występują dwa wzorce projektowe. Wzorzec Command (Pozwala na hermetyzację operacji w obiektach, co umożliwia ich wielokrotne wykonywanie.), Wzorzec Composite ComplexCommand pozwala traktować grupę poleceń dokładnie tak samo za każdym razem. Dzięki temu można wywołać metodę execute() na całej figurze, nie wiedząc z ilu lini się składa.
+
+
+
+
+W całym projekcie Jobs2dMagic oraz bibliotekach pomocniczych można odnaleźć:
+
+Singleton, aby zapewnić jeden wspólny punkt dostępu do aktualnie wybranego sterownika aplikacji.Factory Method, Widoczna w klasie LineFactory dostarcza gotowe obiekty różnych typów linii bez ujawniania logiki ich tworzenia. Observer Wykorzystywany przez bibliotekę PowpAppBase – przyciski w menu posiadają zarejestrowane obiekty ActionListener, które reagują na kliknięcie użytkownika. Facade DrawerFeature pełnią rolę fasady, upraszczając dostęp do skomplikowanych operacji biblioteki rysującej Drawer.

@@ -1,13 +1,10 @@
 package edu.kis.powp.jobs2d.features;
 
-import java.awt.Color;
-
+import edu.kis.legacy.drawer.shape.ILine;
+import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.appbase.Application;
-import edu.kis.powp.jobs2d.Job2dDriver;
 import edu.kis.powp.jobs2d.canvas.CanvasFormat;
 import edu.kis.powp.jobs2d.canvas.CanvasManager;
-import edu.kis.powp.jobs2d.drivers.adapter.Line;
-import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectCanvasMenuOptionListener;
 
 public class CanvasFeature {
@@ -47,18 +44,27 @@ public class CanvasFeature {
 	}
 
 	/**
-	 * Draw current canvas border on the panel using dashed red line.
+	 * Draw current canvas border on the panel using dashed line.
 	 * Clears the panel before drawing.
 	 */
 	public static void drawCanvasBorder() {
 		CanvasFormat canvasFormat = canvasManager.getCurrentCanvas();
 		DrawerFeature.getDrawerController().clearPanel();
-		Job2dDriver driver = new LineDrawerAdapter(DrawerFeature.getDrawerController(), new Line(Color.RED, 0.5f, true));
-		driver.setPosition(-canvasFormat.getWidth() / 2, -canvasFormat.getLength() / 2);
-		driver.operateTo(canvasFormat.getWidth() / 2, -canvasFormat.getLength() / 2);
-		driver.operateTo(canvasFormat.getWidth() / 2, canvasFormat.getLength() / 2);
-		driver.operateTo(-canvasFormat.getWidth() / 2, canvasFormat.getLength() / 2);
-		driver.operateTo(-canvasFormat.getWidth() / 2, -canvasFormat.getLength() / 2);
+		
+		int w = canvasFormat.getWidth() / 2;
+		int h = canvasFormat.getLength() / 2;
+		
+		drawBorderLine(-w, -h, w, -h);  // bottom
+		drawBorderLine(w, -h, w, h);    // right
+		drawBorderLine(w, h, -w, h);    // top
+		drawBorderLine(-w, h, -w, -h);  // left
+	}
+	
+	private static void drawBorderLine(int x1, int y1, int x2, int y2) {
+		ILine line = LineFactory.getDottedLine();
+		line.setStartCoordinates(x1, y1);
+		line.setEndCoordinates(x2, y2);
+		DrawerFeature.getDrawerController().drawLine(line);
 	}
 
 }

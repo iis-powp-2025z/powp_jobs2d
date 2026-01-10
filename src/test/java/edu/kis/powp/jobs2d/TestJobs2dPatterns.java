@@ -7,12 +7,21 @@ import java.util.logging.Logger;
 
 import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
+import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.appbase.Application;
+import edu.kis.powp.jobs2d.command.ComplexCommand;
+import edu.kis.powp.jobs2d.command.CompoundCommandCollector;
+import edu.kis.powp.jobs2d.command.ShapeFactory;
+import edu.kis.powp.jobs2d.drivers.AbstractDriverAdapter;
+import edu.kis.powp.jobs2d.drivers.LineDrawerAdapter;
+import edu.kis.powp.jobs2d.drivers.adapter.LineAdapterPlotter;
 import edu.kis.powp.jobs2d.drivers.adapter.MyAdapter;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
+import edu.kis.powp.jobs2d.magicpresets.FiguresJane;
+import edu.kis.powp.jobs2d.magicpresets.FiguresJoe;
 
 public class TestJobs2dPatterns {
 	private final static Logger logger = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
@@ -27,6 +36,22 @@ public class TestJobs2dPatterns {
 				DriverFeature.getDriverManager());
 
 		application.addTest("Figure Joe 1", selectTestFigureOptionListener);
+		application.addTest("Figure Joe 2", e -> FiguresJoe.figureScript2(DriverFeature.getDriverManager().getCurrentDriver()));
+		application.addTest("Figure Jane 1", e -> {
+    	application.addTest("FiguresJoe 1 (Captured to Command)", f -> { CompoundCommandCollector collector = new CompoundCommandCollector();
+    edu.kis.powp.jobs2d.magicpresets.FiguresJoe.figureScript1(collector);    ComplexCommand capturedCommand = collector.getComplexCommand();    capturedCommand.execute(DriverFeature.getDriverManager().getCurrentDriver());});
+    Job2dDriver currentDriver = DriverFeature.getDriverManager().getCurrentDriver();
+    
+   
+    AbstractDriverAdapter janeAdapter = new AbstractDriverAdapter(currentDriver);
+    
+  
+    FiguresJane.figureScript(janeAdapter);
+});
+application.addTest("Rectangle Command Test", e -> {
+    ComplexCommand rect = ShapeFactory.createRectangle(-100, -100, 200, 200);
+    rect.execute(DriverFeature.getDriverManager().getCurrentDriver());
+});
 	}
 
 	/**
@@ -35,6 +60,14 @@ public class TestJobs2dPatterns {
 	 * @param application Application context.
 	 */
 	private static void setupDrivers(Application application) {
+
+	DrawPanelController drawerController = DrawerFeature.getDrawerController();
+
+
+	Job2dDriver targetDriver = new LineAdapterPlotter(drawerController);
+
+
+	DriverFeature.addDriver("Line Simulator", targetDriver);
 		Job2dDriver loggerDriver = new LoggerDriver();
 		DriverFeature.addDriver("Logger Driver", loggerDriver);
 		DriverFeature.getDriverManager().setCurrentDriver(loggerDriver);
@@ -43,6 +76,20 @@ public class TestJobs2dPatterns {
 		DriverFeature.addDriver("Buggy Simulator", testDriver);
 
 		DriverFeature.updateDriverInfo();
+
+		
+	Job2dDriver specialLineDriver = new LineDrawerAdapter(
+    DrawerFeature.getDrawerController(), 
+    LineFactory.getSpecialLine() 
+);
+DriverFeature.addDriver("Special Line Simulator", specialLineDriver); 
+
+
+Job2dDriver dottedLineDriver = new LineDrawerAdapter(
+    DrawerFeature.getDrawerController(), 
+    LineFactory.getDottedLine()
+);
+DriverFeature.addDriver("Dotted Line Simulator", dottedLineDriver); 
 	}
 
 	/**

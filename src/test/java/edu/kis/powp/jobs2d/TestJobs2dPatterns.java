@@ -10,6 +10,7 @@ import edu.kis.legacy.drawer.panel.DrawPanelController;
 import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.appbase.Application;
 import edu.kis.powp.jobs2d.drivers.adapter.DrawerController;
+import edu.kis.powp.jobs2d.drivers.adapter.DriverForDrawer;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
@@ -23,44 +24,37 @@ public class TestJobs2dPatterns {
 
 	private static void setupPresetTests(Application application) {
 
-		// Figure Joe 1 (WYMAGANE)
 		application.addTest(
 				"Figure Joe 1",
-				new SelectTestFigureOptionListener(
-						DriverFeature.getDriverManager()
-				)
+				(ActionEvent e) ->
+						FiguresJoe.figureScript1(DriverFeature.getDriverManager().getCurrentDriver()
+						)
 		);
 
 		application.addTest(
 				"Figure Joe 2",
-				(ActionEvent e) -> FiguresJoe.figureScript2(
-						DriverFeature.getDriverManager().getCurrentDriver()
+				(ActionEvent e) ->
+						FiguresJoe.figureScript2(DriverFeature.getDriverManager().getCurrentDriver()
 				)
 		);
 	}
 
-	/**
-	 * === DRIVERY (JAK rysować) ===
-	 */
 	private static void setupDrivers(Application application) {
 
 		Job2dDriver loggerDriver = new LoggerDriver();
 		DriverFeature.addDriver("Logger Driver", loggerDriver);
 		DriverFeature.getDriverManager().setCurrentDriver(loggerDriver);
+		Job2dDriver testDriver = new DriverForDrawer(DrawerFeature.getDrawerController());
 
-		Job2dDriver specialLineDriver =
-				new DrawerController(
-						DrawerFeature.getDrawerController(),
-						() -> LineFactory.getSpecialLine()
-				);
-		DriverFeature.addDriver("Special Line Simulator", specialLineDriver);
+		Job2dDriver specialLineDriver = new DrawerController(DrawerFeature.getDrawerController(), LineFactory.getSpecialLine());
+		DriverFeature.addDriver("Special Line Driver", specialLineDriver);
+
+		Job2dDriver dottedLineDriver = new DrawerController(DrawerFeature.getDrawerController(), LineFactory.getDottedLine());
+		DriverFeature.addDriver("Dotted Line Driver", dottedLineDriver);
 
 		DriverFeature.updateDriverInfo();
 	}
 
-	/**
-	 * === WIDOCZNOŚĆ DRAWERA (JEDNO OKNO) ===
-	 */
 	private static void setupDefaultDrawerVisibilityManagement(Application application) {
 
 		DefaultDrawerFrame drawerWindow =
@@ -74,9 +68,6 @@ public class TestJobs2dPatterns {
 		);
 	}
 
-	/**
-	 * === LOGGER ===
-	 */
 	private static void setupLogger(Application application) {
 
 		application.addComponentMenu(Logger.class, "Logger", 0);
@@ -118,11 +109,7 @@ public class TestJobs2dPatterns {
 		);
 	}
 
-	/**
-	 * === START APLIKACJI ===
-	 */
 	public static void main(String[] args) {
-
 		EventQueue.invokeLater(() -> {
 
 			Application app = new Application("2d jobs Visio");

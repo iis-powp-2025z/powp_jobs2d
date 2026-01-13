@@ -11,9 +11,9 @@ public class DriverForDrawer extends DrawPanelController implements Job2dDriver 
 	private int startX = 0, startY = 0;
 	private DrawPanelController panel;
 
-	public DriverForDrawer(DrawPanelController panel) {
+	public DriverForDrawer(DrawPanelController drawPanelController) {
 		super();
-		this.panel = panel;
+		panel = drawPanelController;
 	}
 	@Override
 	public void setPosition(int x, int y) {
@@ -29,7 +29,6 @@ public class DriverForDrawer extends DrawPanelController implements Job2dDriver 
 
 		panel.drawLine(line);
 		setPosition(x, y);
-
 	}
 
 	@Override

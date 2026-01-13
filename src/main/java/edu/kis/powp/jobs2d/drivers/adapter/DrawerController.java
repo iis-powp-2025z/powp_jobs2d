@@ -12,11 +12,11 @@ public class DrawerController implements Job2dDriver {
     private int startY = 0;
 
     private final DrawPanelController panel;
-    private final Supplier<ILine> lineSupplier;
+    private final ILine line;
 
-    public DrawerController(DrawPanelController panel, Supplier<ILine> lineSupplier) {
+    public DrawerController(DrawPanelController panel, ILine line) {
         this.panel = panel;
-        this.lineSupplier = lineSupplier;
+        this.line = line;
     }
 
     @Override
@@ -27,15 +27,11 @@ public class DrawerController implements Job2dDriver {
 
     @Override
     public void operateTo(int x, int y) {
-        ILine line = lineSupplier.get();
-
-        line.setStartCoordinates(startX, startY);
+        line.setStartCoordinates(this.startX, this.startY);
         line.setEndCoordinates(x, y);
 
         panel.drawLine(line);
-
-        startX = x;
-        startY = y;
+        setPosition(x, y);
     }
 
     @Override

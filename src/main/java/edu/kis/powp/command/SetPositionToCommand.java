@@ -5,17 +5,14 @@ public class SetPositionToCommand implements DriverCommand {
     private final int x;
     private final int y;
 
-    private final Job2dDriver jobs2dDriver;
-
-    public SetPositionToCommand(int x, int y, Job2dDriver driver) {
+    public SetPositionToCommand(int x, int y) {
 
         this.x = x;
         this.y = y;
-        this.jobs2dDriver = driver;
     }
 
     @Override
-    public void execute() {
+    public void execute(Job2dDriver jobs2dDriver) {
         jobs2dDriver.setPosition(x, y);
     }
     

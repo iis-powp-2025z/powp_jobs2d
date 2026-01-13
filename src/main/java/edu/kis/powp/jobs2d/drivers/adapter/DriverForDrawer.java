@@ -7,7 +7,7 @@ import edu.kis.powp.jobs2d.Job2dDriver;
 /**
  * driver adapter to drawer with several bugs.
  */
-public class DriverForDrawer extends DrawPanelController implements Job2dDriver {
+public class DriverForDrawer implements Job2dDriver {
 	private int startX = 0, startY = 0;
 	private DrawPanelController panel;
 

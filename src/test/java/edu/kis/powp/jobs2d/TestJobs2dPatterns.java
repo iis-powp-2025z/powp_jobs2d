@@ -2,6 +2,8 @@ package edu.kis.powp.jobs2d;
 
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -9,6 +11,7 @@ import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
 import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.appbase.Application;
+import edu.kis.powp.command.*;
 import edu.kis.powp.jobs2d.drivers.adapter.DrawerController;
 import edu.kis.powp.jobs2d.drivers.adapter.DriverForDrawer;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
@@ -37,6 +40,20 @@ public class TestJobs2dPatterns {
 						FiguresJoe.figureScript2(DriverFeature.getDriverManager().getCurrentDriver()
 				)
 		);
+
+		application.addTest("Command Pattern Test", (ActionEvent e) -> runCommandTest());
+
+		application.addTest("Factory: Square", (ActionEvent e) -> {
+			CommandFactory factory = new SquareFactory();
+			DriverCommand command = factory.createCommand();
+			command.execute(DriverFeature.getDriverManager().getCurrentDriver());
+		});
+
+		application.addTest("Factory: Triangle", (ActionEvent e) -> {
+			CommandFactory factory = new TriangleFactory();
+			DriverCommand command = factory.createCommand();
+			command.execute(DriverFeature.getDriverManager().getCurrentDriver());
+		});
 	}
 
 	private static void setupDrivers(Application application) {
@@ -124,5 +141,20 @@ public class TestJobs2dPatterns {
 
 			app.setVisibility(true);
 		});
+	}
+
+	private static void runCommandTest() {
+		Job2dDriver driver = DriverFeature.getDriverManager().getCurrentDriver();
+
+		List<DriverCommand> commands = new ArrayList<>();
+		commands.add(new SetPositionCommand(0, 0));
+		commands.add(new OperateToCommand(0, 100));
+		commands.add(new OperateToCommand(100, 100));
+		commands.add(new OperateToCommand(100, 0));
+		commands.add(new OperateToCommand(0, 0));
+
+		ComplexCommand complexCommand = new ComplexCommand(commands);
+		complexCommand.execute(driver);
+
 	}
 }

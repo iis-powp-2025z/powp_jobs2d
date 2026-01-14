@@ -86,8 +86,6 @@ public class TestJobs2dPatterns {
 						() -> LineFactory.getSpecialLine()
 				);
 		DriverFeature.addDriver("Special Line Simulator", specialLineDriver);
-
-		DriverFeature.updateDriverInfo();
 	}
 
 	/**

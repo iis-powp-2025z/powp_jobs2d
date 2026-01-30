@@ -1,18 +1,29 @@
 package edu.kis.powp.jobs2d;
 
 import java.awt.EventQueue;
+import java.awt.Desktop.Action;
 import java.awt.event.ActionEvent;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
+import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.appbase.Application;
-import edu.kis.powp.jobs2d.drivers.adapter.MyAdapter;
+import edu.kis.powp.jobs2d.drivers.SelectLineOptionListener;
+import edu.kis.powp.command.ComplexComand;
+import edu.kis.powp.command.OperateToCommand;
+import edu.kis.powp.command.SetPositionToCommand;
+import edu.kis.powp.command.factory.CommandFactory;
+import edu.kis.powp.jobs2d.drivers.DriverManager;
+
+import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
+import edu.kis.powp.jobs2d.magicpresets.FiguresJoe;
 
 public class TestJobs2dPatterns {
 	private final static Logger logger = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
@@ -26,7 +37,18 @@ public class TestJobs2dPatterns {
 		SelectTestFigureOptionListener selectTestFigureOptionListener = new SelectTestFigureOptionListener(
 				DriverFeature.getDriverManager());
 
-		application.addTest("Figure Joe 1", selectTestFigureOptionListener);
+		application.addTest("Figure Joe 1", event -> 
+		FiguresJoe.figureScript2(DriverFeature.getDriverManager().getCurrentDriver()));
+		application.addTest("Figure Joe 2", event ->{
+			FiguresJoe.figureScript2(DriverFeature.getDriverManager().getCurrentDriver());
+		});
+		
+		application.addTest("Triangle Factory", (ActionEvent event)-> 
+			CommandFactory.getTriangle().execute(DriverFeature.getDriverManager().getCurrentDriver())
+		);
+		application.addTest("Rectangle Factory", (ActionEvent event)-> 
+			CommandFactory.getRectangle().execute(DriverFeature.getDriverManager().getCurrentDriver())
+		);
 	}
 
 	/**
@@ -35,14 +57,23 @@ public class TestJobs2dPatterns {
 	 * @param application Application context.
 	 */
 	private static void setupDrivers(Application application) {
-		Job2dDriver loggerDriver = new LoggerDriver();
-		DriverFeature.addDriver("Logger Driver", loggerDriver);
-		DriverFeature.getDriverManager().setCurrentDriver(loggerDriver);
+		Job2dDriver regularLineDriver = new LineDrawerAdapter(LineFactory.getBasicLine(), DrawerFeature.getDrawerController());
+        DriverFeature.addDriver("Regular Line", regularLineDriver);
+        Job2dDriver dottedLineDriver = new LineDrawerAdapter(LineFactory.getDottedLine(), DrawerFeature.getDrawerController());
+        DriverFeature.addDriver("Dotted Line", dottedLineDriver);
+        Job2dDriver specialLineDriver = new LineDrawerAdapter(LineFactory.getSpecialLine(), DrawerFeature.getDrawerController());
+        DriverFeature.addDriver("Special Line", specialLineDriver);
 
-		Job2dDriver testDriver = new MyAdapter();
-		DriverFeature.addDriver("Buggy Simulator", testDriver);
+        LineDrawerAdapter currentAdapter = (LineDrawerAdapter) regularLineDriver;
+        application.addComponentMenu(LineDrawerAdapter.class, "Drivers");
+        application.addComponentMenuElement(LineDrawerAdapter.class, "Basic Line",
+                new SelectLineOptionListener(currentAdapter, LineFactory.getBasicLine()));
+        application.addComponentMenuElement(LineDrawerAdapter.class, "Dotted Line",
+                new SelectLineOptionListener(currentAdapter, LineFactory.getDottedLine()));
+        application.addComponentMenuElement(LineDrawerAdapter.class, "Special Line",
+                new SelectLineOptionListener(currentAdapter, LineFactory.getSpecialLine()));
 
-		DriverFeature.updateDriverInfo();
+        DriverFeature.updateDriverInfo();
 	}
 
 	/**
@@ -54,7 +85,7 @@ public class TestJobs2dPatterns {
 		DefaultDrawerFrame defaultDrawerWindow = DefaultDrawerFrame.getDefaultDrawerFrame();
 		application.addComponentMenuElementWithCheckBox(DrawPanelController.class, "Default Drawer Visibility",
 				new SelectChangeVisibleOptionListener(defaultDrawerWindow), true);
-		defaultDrawerWindow.setVisible(true);
+		defaultDrawerWindow.setVisible(false);
 	}
 
 	/**

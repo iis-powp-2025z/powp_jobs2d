@@ -37,7 +37,8 @@ public class TestJobs2dPatterns {
 		SelectTestFigureOptionListener selectTestFigureOptionListener = new SelectTestFigureOptionListener(
 				DriverFeature.getDriverManager());
 
-		application.addTest("Figure Joe 1", selectTestFigureOptionListener);
+		application.addTest("Figure Joe 1", event -> 
+		FiguresJoe.figureScript2(DriverFeature.getDriverManager().getCurrentDriver()));
 		application.addTest("Figure Joe 2", event ->{
 			FiguresJoe.figureScript2(DriverFeature.getDriverManager().getCurrentDriver());
 		});
@@ -45,7 +46,6 @@ public class TestJobs2dPatterns {
 		application.addTest("Triangle Factory", (ActionEvent event)-> 
 			CommandFactory.getTriangle().execute(DriverFeature.getDriverManager().getCurrentDriver())
 		);
-
 		application.addTest("Rectangle Factory", (ActionEvent event)-> 
 			CommandFactory.getRectangle().execute(DriverFeature.getDriverManager().getCurrentDriver())
 		);

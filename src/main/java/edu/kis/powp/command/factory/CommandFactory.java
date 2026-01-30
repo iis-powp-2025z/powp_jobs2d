@@ -1,13 +1,38 @@
 package edu.kis.powp.command.factory;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import edu.kis.powp.command.ComplexComand;
 import edu.kis.powp.command.DriverCommand;
+import edu.kis.powp.command.OperateToCommand;
+import edu.kis.powp.command.SetPositionToCommand;
 
-public interface CommandFactory {
+public class CommandFactory {
 
-    ComplexComand commands = new ComplexComand(new ArrayList<DriverCommand>());
-    
-    void drawShapeCommand();    
+    private List<DriverCommand> commands = new ArrayList<>();
+
+    public DriverCommand getRectangle(){
+        commands.clear();
+
+        commands.add(new SetPositionToCommand(-50, -25));
+        commands.add(new OperateToCommand(50, -25));
+        commands.add(new OperateToCommand(50, 25));
+        commands.add(new OperateToCommand(-50, 25));
+        commands.add(new OperateToCommand(-50, -25));
+        
+        return new ComplexComand(commands);
+    }
+
+    public DriverCommand getTriangle(){
+        commands.clear();
+
+        commands.add(new SetPositionToCommand(-50, -50));
+        commands.add(new OperateToCommand(0, 50));
+        commands.add(new OperateToCommand(50, -50));
+        commands.add(new OperateToCommand(-50, -50));
+
+        return new ComplexComand(commands);
+    }
+
 }

@@ -11,7 +11,7 @@ import edu.kis.powp.command.SetPositionToCommand;
 public class CommandFactory {
 
 
-    public DriverCommand getRectangle(){
+    public static DriverCommand getRectangle(){
 
         List<DriverCommand> commands = new ArrayList<>();
 
@@ -24,7 +24,7 @@ public class CommandFactory {
         return new ComplexComand(commands);
     }
 
-    public DriverCommand getTriangle(){
+    public static DriverCommand getTriangle(){
         
         List<DriverCommand> commands = new ArrayList<>();
 

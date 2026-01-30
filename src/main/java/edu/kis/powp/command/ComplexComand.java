@@ -1,14 +1,13 @@
 package edu.kis.powp.command;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import edu.kis.powp.jobs2d.Job2dDriver;
 
-import java.util.ArrayList;
-
 public class ComplexComand implements DriverCommand {
     
-    List<DriverCommand> commands = new ArrayList<>();
+    private  List<DriverCommand> commands = new ArrayList<>();
 
     public ComplexComand(List<DriverCommand> commands) {
         this.commands = commands;

@@ -16,8 +16,8 @@ import edu.kis.powp.command.ComplexComand;
 import edu.kis.powp.command.OperateToCommand;
 import edu.kis.powp.command.SetPositionToCommand;
 import edu.kis.powp.command.factory.CommandFactory;
-import edu.kis.powp.command.factory.RectangleFactory;
-import edu.kis.powp.command.factory.TriangleFactory;
+import edu.kis.powp.jobs2d.drivers.DriverManager;
+
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
@@ -42,31 +42,13 @@ public class TestJobs2dPatterns {
 			FiguresJoe.figureScript2(DriverFeature.getDriverManager().getCurrentDriver());
 		});
 		
-		application.addTest("Set and Operate To Commands Test", (ActionEvent event) -> {
-			Job2dDriver driver = DriverFeature.getDriverManager().getCurrentDriver();
-			SetPositionToCommand setPositionTo = new SetPositionToCommand(50,50);
-			setPositionTo.execute(driver);
-			OperateToCommand operateTo = new OperateToCommand(100,100);
-			operateTo.execute(driver);
-			SetPositionToCommand setPositionTo2 = new SetPositionToCommand(0,0);
-			setPositionTo2.execute(driver);
-			OperateToCommand operateTo2 = new OperateToCommand(50,0);
-			operateTo2.execute(driver);
-		});
-		application.addTest("Triangle Factory", (ActionEvent event)-> {
-			Job2dDriver driver = DriverFeature.getDriverManager().getCurrentDriver();
-			CommandFactory triangle = new TriangleFactory();
-			triangle.drawShapeCommand();
-			ComplexComand commands = CommandFactory.commands;
-			commands.execute(driver);
-		});
-		application.addTest("Rectangle Factory", (ActionEvent event)-> {
-			Job2dDriver driver = DriverFeature.getDriverManager().getCurrentDriver();
-			CommandFactory rectangle = new RectangleFactory();
-			rectangle.drawShapeCommand();
-			ComplexComand commands = CommandFactory.commands;
-			commands.execute(driver);
-		});
+		application.addTest("Triangle Factory", (ActionEvent event)-> 
+			CommandFactory.getTriangle().execute(DriverFeature.getDriverManager().getCurrentDriver())
+		);
+
+		application.addTest("Rectangle Factory", (ActionEvent event)-> 
+			CommandFactory.getRectangle().execute(DriverFeature.getDriverManager().getCurrentDriver())
+		);
 	}
 
 	/**

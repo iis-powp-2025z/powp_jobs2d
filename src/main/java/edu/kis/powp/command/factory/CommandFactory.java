@@ -10,10 +10,10 @@ import edu.kis.powp.command.SetPositionToCommand;
 
 public class CommandFactory {
 
-    private List<DriverCommand> commands = new ArrayList<>();
 
     public DriverCommand getRectangle(){
-        commands.clear();
+
+        List<DriverCommand> commands = new ArrayList<>();
 
         commands.add(new SetPositionToCommand(-50, -25));
         commands.add(new OperateToCommand(50, -25));
@@ -25,7 +25,8 @@ public class CommandFactory {
     }
 
     public DriverCommand getTriangle(){
-        commands.clear();
+        
+        List<DriverCommand> commands = new ArrayList<>();
 
         commands.add(new SetPositionToCommand(-50, -50));
         commands.add(new OperateToCommand(0, 50));
